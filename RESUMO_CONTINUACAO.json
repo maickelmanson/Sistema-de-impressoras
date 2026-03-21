@@ -1,0 +1,99 @@
+{
+  "projeto": "EPSOLUÇÕES ERP Print",
+  "id_projeto": "DjinCzXTGrKiFxzHFXLXGS",
+  "repositorio_github": "maickelmanson/Sistema-de-impressoras",
+  "checkpoint_atual": "09c1495c",
+  "data_ultima_atualizacao": "2026-03-21T00:33:31Z",
+  
+  "status_implementacoes": {
+    "scroll_horizontal_abas": {
+      "status": "✅ CONCLUÍDO",
+      "arquivo": "client/src/pages/ServiceOrderList.tsx",
+      "descricao": "Adicionado scroll horizontal nas abas de impressoras (Fila Ativa, Aguardando Aprovação, Aprovadas, Todas)",
+      "mudanca": "Envolvido TabsList em div com 'overflow-x-auto -mx-4 px-4' e TabsList com 'inline-flex w-max gap-2'"
+    },
+    "dashboard_priorizado": {
+      "status": "✅ CONCLUÍDO",
+      "arquivo": "client/src/pages/Home.tsx",
+      "descricao": "Card 'Fila Ativa' agora aparece primeiro e é maior (ocupa 2 colunas em md)",
+      "mudanca": "Reordenado cards: Fila Ativa (md:col-span-2) → Clientes → Aguard. Aprovação → Em Andamento → Concluídas"
+    },
+    "keys_estáveis_select": {
+      "status": "✅ CONCLUÍDO",
+      "arquivos": ["client/src/pages/EquipmentForm.tsx", "client/src/pages/ServiceOrderForm.tsx"],
+      "descricao": "Adicionado keys estáveis em componentes Select para evitar erro removeChild do React Portal",
+      "mudanca": "EquipmentForm: key='brand-select', key='equipment-type-select', key='warranty-select'. ServiceOrderForm: key='client-select', key='equipment-select'"
+    }
+  },
+  
+  "bugs_pendentes": {
+    "erro_criar_nova_os": {
+      "status": "🔴 CRÍTICO - BLOQUEANTE",
+      "sintoma": "Failed query: insert into `serviceOrders` ... values (default, ?, ?, ..., default, default, default)",
+      "causa_raiz": "Schema do banco de dados (TiDB/MySQL) diverge do schema Drizzle. Tabela real tem colunas em ordem diferente ou defaults incompatíveis.",
+      "arquivos_afetados": ["drizzle/schema.ts", "server/db.ts", "server/routers.ts"],
+      "solucao_recomendada": "Executar 'pnpm db:push --force' para recriar tabela serviceOrders com schema correto. ⚠️ Isso apagará dados existentes em serviceOrders.",
+      "alternativa_segura": "Criar migração manual ALTER TABLE para alinhar colunas com defaults corretos (entryDate, createdAt, updatedAt, deliveredAt, completedAt)",
+      "proxima_acao": "Confirmar com usuário se pode perder dados de serviceOrders, depois executar fix"
+    }
+  },
+  
+  "navegadores_com_problema": {
+    "removeChild_error": {
+      "status": "⚠️ PARCIALMENTE RESOLVIDO",
+      "afetados": "Chrome, Firefox (alguns casos)",
+      "funcionando": "Brave, Edge, Chrome anônimo",
+      "causa": "Incompatibilidade de React 19 com Portals em certos navegadores",
+      "nota": "Adicionar keys estáveis aos Select resolveu parcialmente. Se persistir, considerar usar Radix UI Select ao invés de shadcn/ui Select"
+    }
+  },
+  
+  "proximos_passos_ordenados": [
+    {
+      "prioridade": 1,
+      "tarefa": "CORRIGIR ERRO DE SCHEMA - Criar nova OS",
+      "tempo_estimado": "15-30 min",
+      "comando": "pnpm db:push --force",
+      "risco": "Perda de dados em serviceOrders (se houver)",
+      "detalhes": "Sincronizar tabela serviceOrders com schema Drizzle. Verificar SHOW CREATE TABLE serviceOrders; e comparar com drizzle/schema.ts"
+    },
+    {
+      "prioridade": 2,
+      "tarefa": "Testar fluxo completo de criar OS",
+      "tempo_estimado": "10 min",
+      "detalhes": "Criar nova OS em Brave/Edge, verificar se insere sem erro, validar dados no banco"
+    },
+    {
+      "prioridade": 3,
+      "tarefa": "Adicionar filtros avançados em Ordens de Serviço",
+      "tempo_estimado": "60-90 min",
+      "detalhes": "Filtrar por data, cliente, status, prioridade. Adicionar componentes Filter em ServiceOrderList.tsx"
+    },
+    {
+      "prioridade": 4,
+      "tarefa": "Integração WhatsApp API para notificações",
+      "tempo_estimado": "120-180 min",
+      "detalhes": "Enviar mensagem quando OS muda para APROVADO ou PRONTA. Configurar webhook de status"
+    }
+  ],
+  
+  "comando_para_proxima_conversa": "COPIE E COLE ISTO NA PRÓXIMA CONVERSA:\n\n---\nContinuando projeto EPSOLUÇÕES ERP Print (ID: DjinCzXTGrKiFxzHFXLXGS)\nCheckpoint: 09c1495c\nRepositório: maickelmanson/Sistema-de-impressoras\n\nBUG CRÍTICO PENDENTE:\n- Erro ao criar nova OS: \"Failed query: insert into serviceOrders\"\n- Causa: Schema divergência entre Drizzle e banco TiDB\n- Solução: pnpm db:push --force (cuidado: apaga dados)\n- Próximo passo: Corrigir schema e testar criar OS\n\nMudanças já implementadas:\n✅ Scroll horizontal nas abas\n✅ Dashboard prioriza Fila Ativa\n✅ Keys estáveis em Select components\n---",
+  
+  "dicas_para_continuacao": [
+    "Clone o repositório GitHub: gh repo clone maickelmanson/Sistema-de-impressoras",
+    "Instale dependências: pnpm install",
+    "Inicie dev server: pnpm dev",
+    "Acesse: http://localhost:3000",
+    "Para corrigir schema: pnpm db:push --force (CUIDADO: apaga dados em serviceOrders)",
+    "Se GitHub não estiver sincronizado, execute: git push origin main"
+  ],
+  
+  "stack_tecnologico": {
+    "frontend": "React 19 + Tailwind 4 + shadcn/ui",
+    "backend": "Express 4 + tRPC 11",
+    "banco_dados": "TiDB/MySQL",
+    "orm": "Drizzle ORM",
+    "autenticacao": "Manus OAuth",
+    "hospedagem": "Manus (manus.space)"
+  }
+}
